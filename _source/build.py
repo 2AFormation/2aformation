@@ -433,16 +433,26 @@ def main():
     # Bibliographie commentée (contenu/bibliographie.yml)
     biblio = lire_yaml("contenu/bibliographie.yml")
     nb_refs = sum(len(t["references"]) for t in biblio["themes"])
-    ecrire("bibliographie/index.html", "bibliographie.html", rubrique="etudiants", b=biblio, nb_refs=nb_refs,
+    ecrire("bibliographie/index.html", "bibliographie.html", rubrique="etudiants", b=biblio, nb_refs=nb_refs, nb_total=nb_refs, vae_page=False,
            titre_page="Bibliographie commentée du travail social · 2aFormation",
            description=f"{nb_refs} références vérifiées et commentées pour les écrits en travail social : protection de l'enfance, attachement, relation éducative, méthodologie du mémoire, textes officiels. Gratuit.")
+    # Version VAE de la bibliographie : mêmes données, uniquement les références étiquetées « Livret 2 » (08/12/2026).
+    biblio_vae = {"verification": biblio["verification"], "themes": []}
+    for t in biblio["themes"]:
+        refs = [r for r in t["references"] if "Livret 2" in r.get("ecrits", [])]
+        if refs:
+            biblio_vae["themes"].append({**t, "references": refs})
+    nb_refs_vae = sum(len(t["references"]) for t in biblio_vae["themes"])
+    ecrire("lectures-livret-2/index.html", "bibliographie.html", rubrique="vae", b=biblio_vae, nb_refs=nb_refs_vae, nb_total=nb_refs, vae_page=True,
+           titre_page="Lectures pour votre livret 2 de VAE : bibliographie commentée · 2aFormation",
+           description=f"{nb_refs_vae} références commentées pour nourrir votre livret 2 (dossier de validation) de VAE en travail social : textes officiels, protection de l'enfance, relation éducative. Gratuit.")
     # Boîte à outils des professionnels (contenu/boite_outils.yml)
     outils = lire_yaml("contenu/boite_outils.yml")
-    ecrire("boite-a-outils/index.html", "boite_outils.html", rubrique="", o=outils,
+    ecrire("boite-a-outils/index.html", "boite_outils.html", rubrique="", o=outils, nb_refs_vae=nb_refs_vae, nb_total=nb_refs,
            titre_page="Boîte à outils des professionnels du travail social · 2aFormation",
            description=f"{len(outils['outils'])} outils gratuits expliqués pour le terrain : Michetomètre, trame d'information préoccupante, consentement, besoins de l'enfant. Liens vers les sources officielles.")
     # Accueil de l'application installable « 2A Stages » (manifest.webmanifest, sw.js, assets/js/appli.js)
-    ecrire("appli/index.html", "appli.html", rubrique="etudiants", nb_refs=nb_refs, nb_outils=len(outils["outils"]),
+    ecrire("appli/index.html", "appli.html", rubrique="etudiants", nb_refs=nb_refs, nb_refs_vae=nb_refs_vae, nb_outils=len(outils["outils"]),
            total=f"{sum(d['n'] for r in regions for d in r['departements']):,}".replace(",", " "), formations_stage=fo["formations"],
            titre_page="Application gratuite 2A Stages : trouver son stage dans le social · 2aFormation",
            description="Installez gratuitement l'application 2A Stages sur votre téléphone : annuaire des structures, recherche autour de chez vous, kit candidature, bibliographie et boîte à outils, même hors connexion.")
