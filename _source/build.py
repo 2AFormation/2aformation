@@ -137,6 +137,67 @@ def main():
         "accompagner-les-mineurs-en-risque-prostitutionnel": (
             "Formation : accompagner les mineurs en risque prostitutionnel (intra, 3 jours) · 2aFormation",
             "Formation en intra de 3 jours (18 h) pour repérer les signaux de prostitution et d'exploitation des mineurs et adapter l'accompagnement éducatif."),
+        # 08/12/2026 (visibilité, lot 2) : titres et descriptions écrits pour les fiches jusque-là automatiques.
+        "aborder-la-sexualite-avec-les-mineurs-en-institution": (
+            "Formation : aborder la sexualité avec les mineurs en institution (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour aborder la sexualité avec les jeunes accueillis en institution, prévenir les risques et interroger sa propre posture."),
+        "accompagnement-de-lenfant-de-moins-de-6-ans-besoins-et-prevention-specialisee": (
+            "Formation : les besoins de l'enfant de moins de 6 ans (intra, 3 jours) · 2A Formation",
+            "Formation en intra de 3 jours (18 h) sur le développement de l'enfant de 0 à 6 ans et la prévention, par une professionnelle de santé et un travailleur social."),
+        "accompagner-lenfant-traumatise-approche-sensible-au-trauma": (
+            "Formation : accompagner l'enfant traumatisé, approche sensible au trauma (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour les équipes de MECS et foyers : comprendre les réactions liées au trauma et adapter l'accompagnement au quotidien."),
+        "autorite-parentale-actes-usuels-enfant-accueilli": (
+            "Formation autorité parentale et actes usuels de l'enfant accueilli (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) : ce que l'équipe décide seule, ce qui demande l'accord des parents, du service gardien ou du juge pour l'enfant accueilli."),
+        "coconstruire-le-projet-personnalise-avec-lenfant-et-sa-famille": (
+            "Formation : coconstruire le projet personnalisé avec l'enfant et sa famille (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour faire du projet personnalisé un outil vivant, construit avec l'enfant et ses parents et relié au projet pour l'enfant."),
+        "desamorcer-agressivite-situation-accueil": (
+            "Formation : désamorcer l'agressivité à l'accueil (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour les agents d'accueil et secrétariats : repérer les signaux, faire baisser la tension, se relever après un incident."),
+        "ecrans-reseaux-sociaux-jeunes-accueillis": (
+            "Formation écrans et réseaux sociaux des jeunes accueillis (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour les MECS, foyers et assistants familiaux : protéger les jeunes face aux écrans et réseaux sociaux sans couper le lien."),
+        "formation-des-assistants-familiaux": (
+            "Formation des assistants familiaux (intra, 4 jours) · 2A Formation",
+            "Formation en intra de 4 jours (24 h) pour assistants familiaux : développement de l'enfant, séparation, maltraitance, urgences, autorité parentale, secret."),
+        "gestes-et-postures-professionnels-en-protection-de-lenfance": (
+            "Formation gestes et postures professionnels en protection de l'enfance (intra, 3 jours) · 2A Formation",
+            "Formation en intra de 3 jours (18 h) pour l'ensemble des professionnels de la protection de l'enfance : analyser ses gestes et ajuster sa posture au quotidien."),
+        "la-protection-de-lenfance-sous-toutes-ses-coutures": (
+            "Formation : comprendre le système de protection de l'enfance (intra, 3 jours) · 2A Formation",
+            "Formation en intra de 3 jours (18 h) sur les fondements et le fonctionnement de la protection de l'enfance en France, et la place du professionnel."),
+        "la-relation-educative-existe-t-il-de-la-confiance-dans-laccompagnement-specialise": (
+            "Formation relation éducative et confiance dans l'accompagnement (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) sur la distance, le tiers et la confiance dans la relation éducative, pour le social, le médico-social et la santé."),
+        "limpact-des-representations-sociales-dans-nos-pratiques-professionnelles": (
+            "Formation représentations sociales et pratiques professionnelles (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour questionner l'effet de nos représentations sociales sur nos pratiques, dans le social et le médico-social."),
+        "mediation-et-entretiens-familiaux": (
+            "Formation médiation et entretiens familiaux (intra, 3 jours) · 2A Formation",
+            "Formation en intra de 3 jours (18 h) pour mener une médiation familiale et des entretiens familiaux dans l'accompagnement des familles."),
+        "posture-professionnelle-en-travail-social-et-medico-social": (
+            "Formation posture professionnelle en travail social et médico-social (intra, 3 jours) · 2A Formation",
+            "Formation en intra de 3 jours (18 h) : juste distance, cadre qui sécurise, place dans l'équipe. Pour la protection de l'enfance, le social et le médico-social."),
+        "prevenir-la-maltraitance-gerer-la-crise-traiter-les-reclamations": (
+            "Formation prévention de la maltraitance, gestion de crise et réclamations (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour les équipes et l'encadrement des ESSMS : prévenir la maltraitance, gérer la crise, traiter les réclamations."),
+        "sante-mentale-tnd-enfants-accueillis": (
+            "Formation santé mentale et TND des enfants accueillis (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour repérer les troubles psychiques et du neurodéveloppement des enfants accueillis, orienter et travailler avec le soin."),
+        "secretaire-en-protection-de-lenfance-institution-et-usagers-quelle-place-quelle-fonction": (
+            "Formation des secrétaires en protection de l'enfance (intra, 3 jours) · 2A Formation",
+            "Formation en intra de 3 jours (18 h) pour les professionnels administratifs de la protection de l'enfance : fonctionnement du système, place et rôle."),
+        "troubles-de-lattachement-et-carences-affectives": (
+            "Formation troubles de l'attachement et carences affectives (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour comprendre les troubles de l'attachement et les carences affectives et en tirer des repères d'accompagnement."),
+        "violences-conjugales-et-intrafamiliales": (
+            "Formation violences conjugales et intrafamiliales : repérer et agir (intra, 2 jours) · 2A Formation",
+            "Formation en intra de 2 jours (12 h) pour repérer les violences conjugales et intrafamiliales, comprendre leurs mécanismes, accompagner les victimes, signaler."),
+        "violences-sexuelles-accueillir-la-parole-des-enfants-en-institution": (
+            "Formation violences sexuelles : accueillir la parole des enfants en institution (intra, 3 jours) · 2A Formation",
+            "Formation en intra de 3 jours (18 h) en protection de l'enfance : comprendre les violences sexuelles et accueillir la parole des enfants en institution."),
     }
     for f in formations:
         jsonld = {
