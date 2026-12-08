@@ -74,6 +74,19 @@ gapp:
   effectif: 12 participants maximum
   duree: Séances de 2 à 3 heures
   rythme: Une séance par mois
+  format: En présentiel ou en visio
+  zone: Partout en France
+  faq:
+    - q: "Les séances peuvent-elles avoir lieu en visio ?"
+      r: "Oui. Les séances ont lieu dans vos locaux ou en visioconférence, selon ce qui convient le mieux à votre équipe. Les deux formats peuvent alterner au cours d'un même cycle."
+    - q: "Intervenez-vous dans notre département ?"
+      r: "Oui : nous intervenons en présentiel partout en France, et en visio pour toutes les équipes. Le lieu et le format sont précisés dans le devis."
+    - q: "À quelles équipes s'adresse l'analyse des pratiques ?"
+      r: "Aux équipes du social, du médico-social et du sanitaire : protection de l'enfance (MECS, foyers, placement familial, AEMO), crèches et petite enfance, services mandataires et mandataires judiciaires à la protection des majeurs, ainsi qu'aux groupes de cadres et chefs de service."
+    - q: "Qui anime les groupes ?"
+      r: "Sybille Deterpigny, assistante de service social diplômée du travail social depuis 2013, formée à l'animation de groupes d'analyse de pratique dans le cadre d'une formation certifiante. Elle intervient en protection de l'enfance et en polyvalence de secteur."
+    - q: "Ce qui se dit en séance reste-t-il confidentiel ?"
+      r: "Oui. Les situations sont présentées sans nom ni détail qui permette de reconnaître les personnes, et ce qui se dit dans le groupe y reste. L'intervenante, extérieure à l'établissement, ne transmet à la direction que la présence des participants, jamais le contenu des échanges."
 
 equipe:
   - nom: Antoine Gadiou

@@ -1,17 +1,42 @@
 {% extends "base.html" %}
 {% from "macros.html" import cta %}
+{% block jsonld %}<script type="application/ld+json">{{ gfaq_ld|safe }}</script>{% endblock %}
+{% block head_extra %}<style>
+.fq details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+.fq summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";color:var(--ochre);font-size:1.4rem;line-height:1}
+.fq details[open] summary::after{content:"\2013"}
+.fq details[open]{border-color:var(--green)}
+.fq .rep{padding:0 20px 18px;font-size:.95rem}
+</style>{% endblock %}
 {% block contenu %}
 <div class="wrap fiche-head">
   <div class="eyebrow">Analyse des pratiques professionnelles</div>
   <h1>Analyse des pratiques professionnelles (GAPP) pour les équipes du social et du médico-social</h1>
   <p class="lead"><strong>Reprendre son souffle : accompagner ceux qui accompagnent.</strong> Exigences institutionnelles, charge émotionnelle, confrontation à la souffrance : les équipes du social et du médico-social sont mises à rude épreuve. L'analyse des pratiques leur offre un espace pour suspendre l'urgence du quotidien, penser ensemble les situations difficiles et retrouver du pouvoir d'agir.</p>
   <div class="chips">
-    <span class="chip">{{ site.gapp.effectif }}</span><span class="chip">{{ site.gapp.duree }}</span><span class="chip">{{ site.gapp.rythme }}</span><span class="chip">Tarif : {{ site.gapp.tarif|lower }}</span>
+    <span class="chip">{{ site.gapp.effectif }}</span><span class="chip">{{ site.gapp.duree }}</span><span class="chip">{{ site.gapp.rythme }}</span><span class="chip">{{ site.gapp.format }}</span><span class="chip">{{ site.gapp.zone }}</span><span class="chip">Tarif : {{ site.gapp.tarif|lower }}</span>
   </div>
 </div>
 <section>
   <div class="wrap fiche-grid">
     <div>
+      <div class="block">
+        <h2>Pour quelles équipes ?</h2>
+        <p>L'analyse des pratiques s'adresse à toute équipe qui accompagne des personnes au quotidien. Nous animons notamment des groupes pour :</p>
+        <ul class="ticks">
+          <li><strong>La protection de l'enfance</strong> : maisons d'enfants à caractère social (MECS), foyers, services de placement familial, AEMO.</li>
+          <li><strong>Les crèches et la petite enfance</strong> : établissements d'accueil du jeune enfant, micro-crèches, gestionnaires de plusieurs crèches.</li>
+          <li><strong>Les mandataires judiciaires</strong> : services mandataires et mandataires individuels à la protection des majeurs.</li>
+          <li><strong>Les cadres et chefs de service</strong> : des groupes réservés à l'encadrement, pour penser sa fonction et l'accompagnement des équipes.</li>
+          <li><strong>Les autres équipes du social et du médico-social</strong> : handicap, insertion, polyvalence de secteur…</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>En présentiel ou en visio, partout en France</h2>
+        <p>Les séances ont lieu dans vos locaux, partout en France, ou en visioconférence. Les deux formats peuvent alterner au cours d'un même cycle. La visio permet aussi de réunir des professionnels de plusieurs sites.</p>
+      </div>
       <div class="block">
         <h2>Objectifs</h2>
         <ul class="ticks">
@@ -19,6 +44,15 @@
           <li>Soutenir l'analyse des situations complexes rencontrées</li>
           <li>Renforcer la qualité des pratiques grâce à la dynamique du groupe et à la pluralité des regards</li>
           <li>Préserver l'engagement des professionnels et prévenir l'épuisement professionnel</li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Le cadre</h2>
+        <ul class="ticks">
+          <li><strong>Confidentialité</strong> : les situations sont présentées sans nom ni détail qui permette de reconnaître les personnes, et ce qui se dit dans le groupe y reste.</li>
+          <li><strong>Non-jugement</strong> : on analyse des situations, pas des personnes.</li>
+          <li><strong>Une intervenante extérieure</strong>, sans lien hiérarchique avec les participants.</li>
+          <li><strong>Rien n'est rapporté à la direction</strong> sur le contenu des échanges : seule la présence des participants lui est transmise.</li>
         </ul>
       </div>
       <div class="block">
@@ -35,13 +69,15 @@
       </div>
       <div class="block">
         <h2>L'intervenante</h2>
-        <p>Diplômée du travail social depuis 13 ans, notre intervenante est formée à l'animation de groupes d'analyse de pratique dans le cadre d'une formation certifiante. Elle garantit la confidentialité, le non-jugement et la place de chacun dans le groupe.</p>
+        <p><strong>Sybille Deterpigny</strong> est assistante de service social, diplômée du travail social depuis 2013. Elle intervient en protection de l'enfance et en polyvalence de secteur, et s'est formée à l'animation de groupes d'analyse de pratique dans le cadre d'une formation certifiante. Elle garantit la confidentialité, le non-jugement et la place de chacun dans le groupe.</p>
       </div>
     </div>
     <aside class="facts" aria-label="L'essentiel">
       <dl>
-        <div><dt>Public</dt><dd>Professionnels du social, du médico-social, du sanitaire et du paramédical : éducateurs, assistants sociaux, moniteurs éducateurs, AES, infirmiers, cadres, orthophonistes, psychomotriciens…</dd></div>
+        <div><dt>Public</dt><dd>Équipes de la protection de l'enfance, des crèches et de la petite enfance, services mandataires, cadres et chefs de service, et plus largement du social, du médico-social et du sanitaire : éducateurs, assistants sociaux, moniteurs éducateurs, EJE, auxiliaires de puériculture, AES, mandataires, infirmiers, cadres, orthophonistes, psychomotriciens…</dd></div>
         <div><dt>Prérequis</dt><dd>Aucun prérequis technique. Implication active et posture réflexive.</dd></div>
+        <div><dt>Format</dt><dd>{{ site.gapp.format }}</dd></div>
+        <div><dt>Zone</dt><dd>{{ site.gapp.zone }}</dd></div>
         <div><dt>Groupe</dt><dd>{{ site.gapp.effectif }}</dd></div>
         <div><dt>Rythme</dt><dd>{{ site.gapp.duree }}, {{ site.gapp.rythme|lower }}</dd></div>
         <div><dt>Évaluation</dt><dd>Retour qualitatif en fin de séance. Bilan écrit possible en fin de cycle.</dd></div>
@@ -52,5 +88,10 @@
     </aside>
   </div>
 </section>
+<section id="questions"><div class="wrap"><div class="fq" style="max-width:860px;margin-inline:auto">
+<div class="head"><p class="eyebrow">Analyse des pratiques</p><h2>Vos questions sur l'analyse des pratiques</h2></div>
+{% for x in site.gapp.faq %}<details><summary>{{ x.q }}</summary><div class="rep">{{ x.r }}</div></details>
+{% endfor %}
+</div></div></section>
 <section><div class="wrap">{{ cta(R) }}</div></section>
 {% endblock %}

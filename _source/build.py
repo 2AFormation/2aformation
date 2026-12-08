@@ -227,9 +227,12 @@ def main():
     ecrire("nos-vae/index.html", "vae.html", rubrique="vae", vfaq=vfaq, vfaq_ld=vfaq_ld,
            titre_page="Accompagnement VAE travail social : DEAES, DEES, DEME, DEASS, DEEJE · 2A Formation",
            description="Accompagnement VAE pour les diplômes d'État du travail social (DEAES, DEES, DEME, DEASS, DEEJE, DECESF) : parcours complet, livret 2, oral. Premier échange gratuit.")
-    ecrire("analyse-des-pratiques/index.html", "gapp.html", rubrique="gapp",
-           titre_page="Analyse des pratiques professionnelles (GAPP) · 2A Formation",
-           description="Analyse des pratiques professionnelles (GAPP) pour les équipes du social et du médico-social : une séance par mois de 2 à 3 h, 12 participants maximum, sur devis.")
+    gfaq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
+                          "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["r"]}}
+                                         for x in site["gapp"]["faq"]]}, ensure_ascii=False).replace("</", "<\\/")
+    ecrire("analyse-des-pratiques/index.html", "gapp.html", rubrique="gapp", gfaq_ld=gfaq_ld,
+           titre_page="Analyse des pratiques professionnelles (GAPP), présentiel ou visio · 2A Formation",
+           description="Analyse des pratiques (GAPP) pour la protection de l'enfance, les crèches, les mandataires judiciaires et les cadres : en présentiel partout en France ou en visio, sur devis.")
     ecrire("guide-livret-2/index.html", "guide_livret2.html", rubrique="vae",
            titre_page="Pack Réussir son livret 2 de VAE (travail social) · 2aFormation",
            description="Guide PDF, trames Word et checklist pour rédiger son livret 2 de VAE : DEES, DEME, DEASS, DEEJE, DEETS, DECESF, DEAES. Mise à jour réforme 2026.")
