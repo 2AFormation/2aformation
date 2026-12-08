@@ -47,6 +47,8 @@ Le jury peut attribuer le diplôme ou ne valider qu'une partie : il précise alo
 4. **Jury.** Votre passage devant le jury doit avoir lieu avant la fin du troisième mois qui suit le dépôt de votre dossier de validation (article R6412-5). Le jury du DEES est nommé par le recteur d'académie (article D451-41 du Code de l'action sociale et des familles) ; il est présidé par un enseignant-chercheur et comprend des formateurs et, pour un quart au moins, des représentants de la profession (article D451-28-8 du même code). Ses membres ne peuvent pas être des personnes qui vous ont accompagné ni avec qui vous avez une relation professionnelle ou personnelle (article D6412-6 du Code du travail).
 5. **Décision.** Le résultat vous est notifié dans les quinze jours qui suivent le jury : validation totale, partielle (par blocs) ou refus (article R6412-7).
 
+Pour nourrir votre dossier de validation, consultez nos [lectures commentées pour le livret 2](../lectures-livret-2/index.html), gratuites.
+
 Les deux premières étapes peuvent se faire seul : notre [guide gratuit « Commencer sa VAE »](../commencer-sa-vae/) vous y aide pas à pas. C'est pour le dossier de validation et la préparation du jury qu'un accompagnement fait la différence.
 
 ## Financer sa VAE
