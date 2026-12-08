@@ -34,7 +34,7 @@
   <div class="wrap">
     <div class="head"><h2>Les diplômes que nous accompagnons</h2><p class="muted">Diplômes d'État du travail social. Certificateurs : {{ vae.certificateurs }}</p></div>
     <div class="diplomes">
-      {% for d in vae.diplomes %}<div class="dip"><span class="lvl">Niveau {{ d.niveau }} · {{ d.rncp }}</span><h3>{{ d.nom }}</h3><p>{{ d.sigle }}</p>{% if d.enregistrement %}<p class="muted" style="font-size:.85rem">Enregistré au RNCP {{ d.enregistrement }}</p>{% endif %}{% if d.debouches %}<p style="font-size:.85rem">{{ d.debouches }}</p>{% endif %}{% if d.fiche %}<p style="font-size:.85rem"><a href="{{ d.fiche }}" target="_blank" rel="noopener">Fiche France compétences : blocs, équivalences, débouchés</a></p>{% endif %}</div>
+      {% for d in vae.diplomes %}<div class="dip"><span class="lvl">Niveau {{ d.niveau }} · {{ d.rncp }}</span><h3>{{ d.nom }}</h3><p>{{ d.sigle }}</p>{% if d.enregistrement %}<p class="muted" style="font-size:.85rem">Enregistré au RNCP {{ d.enregistrement }}</p>{% endif %}{% if d.debouches %}<p style="font-size:.85rem">{{ d.debouches }}</p>{% endif %}{% if d.fiche %}<p style="font-size:.85rem"><a href="{{ d.fiche }}" target="_blank" rel="noopener">Fiche France compétences : blocs, équivalences, débouchés</a></p>{% endif %}{% if d.get('page') %}<p style="font-size:.85rem"><a href="{{ R }}{{ d['page'] }}">Tout sur la VAE {{ d.sigle }} →</a></p>{% endif %}</div>
       {% endfor %}
     </div>
     <ol class="steps" aria-label="Les étapes de la VAE">
