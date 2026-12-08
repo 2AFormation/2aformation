@@ -62,6 +62,8 @@ dialog.outil::backdrop{background:rgba(29,40,43,.55)}
 <h1>La boîte à outils des pros</h1>
 <p class="lead">{{ o.outils|length }} outils prêts à utiliser sur le terrain : repérer un danger, parler de sexualité avec un ado, prévenir la prostitution des mineurs… Cliquez sur un outil pour savoir ce que c'est, quand s'en servir et comment. Chaque lien mène au site de l'organisme qui l'a créé.</p>
 </div>
+<div class="cta" style="margin-top:22px"><div><h2>Bibliographie commentée du travail social</h2><p>{{ nb_total }} ouvrages et textes officiels commentés pour vos écrits : mémoire, certification, dossier de validation de VAE. Gratuit.</p></div><a class="btn" href="{{ R }}bibliographie/index.html" data-goatcounter-click="outils-bibliographie" style="color:var(--green)">Voir la bibliographie</a></div>
+<p class="muted" style="margin-top:12px;max-width:none">Vous préparez une VAE ? <a href="{{ R }}lectures-livret-2/index.html">Les {{ nb_refs_vae }} lectures pour votre livret 2</a>.</p>
 <div class="bao-bar">
 <div class="chips" role="group" aria-label="Filtrer par thème">
 <button class="chip" type="button" data-cat="tous" aria-pressed="true">Tous<b>{{ o.outils|length }}</b></button>
