@@ -2,6 +2,7 @@
 titre: "VAE éducateur spécialisé (DEES) : le diplôme par l'expérience"
 chemin: vae-educateur-specialise/index.html
 description: "VAE éducateur spécialisé (DEES) : qui peut la faire, les 4 blocs du nouveau diplôme, les étapes jusqu'au jury, le financement et notre accompagnement. Premier échange gratuit."
+service_vae: DEES
 ---
 # VAE DEES : obtenir le diplôme d'éducateur spécialisé par l'expérience
 

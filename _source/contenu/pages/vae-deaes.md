@@ -2,6 +2,7 @@
 titre: "VAE DEAES : le diplôme d'accompagnant éducatif et social par l'expérience"
 chemin: vae-deaes/index.html
 description: "VAE DEAES : qui peut la faire, les 5 blocs du diplôme, les étapes jusqu'au jury, le financement et notre accompagnement. Premier échange gratuit."
+service_vae: DEAES
 ---
 # VAE DEAES : obtenir le diplôme d'accompagnant éducatif et social par l'expérience
 

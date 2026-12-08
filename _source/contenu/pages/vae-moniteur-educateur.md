@@ -2,6 +2,7 @@
 titre: "VAE moniteur éducateur (DEME) : le diplôme par l'expérience"
 chemin: vae-moniteur-educateur/index.html
 description: "VAE moniteur éducateur (DEME) : qui peut la faire, les 3 blocs du diplôme, les étapes jusqu'au jury, le financement et notre accompagnement. Premier échange gratuit."
+service_vae: DEME
 ---
 # VAE DEME : obtenir le diplôme de moniteur éducateur par l'expérience
 

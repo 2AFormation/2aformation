@@ -93,7 +93,7 @@ def main():
     # Fiche « organisme » lisible par Google sur l'accueil (08/11/2026) : nom, logo, coordonnées, certification Qualiopi.
     coord = site["contact"]
     org_ld = json.dumps({
-        "@context": "https://schema.org", "@type": "EducationalOrganization",
+        "@context": "https://schema.org", "@type": "EducationalOrganization", "@id": f"{site['url']}/#organisation",
         "name": "2A Formation", "alternateName": "2aFormation", "url": site["url"],
         "logo": f"{site['url']}/assets/img/logo.png",
         "description": "Organisme de formation du travail social certifié Qualiopi : formations en intra pour les équipes de la protection de l'enfance, analyse des pratiques et accompagnement VAE.",
@@ -215,21 +215,55 @@ def main():
                jsonld=json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/"),
                titre_page=seo_formations[f["slug"]][0] if f["slug"] in seo_formations else f"{f['titre_court']} · Formation · 2aFormation",
                description=seo_formations[f["slug"]][1] if f["slug"] in seo_formations else f"Formation de {f['jours']} jours ({f['heures']} h) en intra : {f['intro'][:120]}…")
+    # Données structurées « Service » (schema.org, 08/12/2026) : formules et prix lus dans vae.yml et site.yml,
+    # pour rester identiques à ce que les pages affichent. Le prestataire renvoie à la fiche organisme de l'accueil.
+    org_ref = {"@type": "EducationalOrganization", "@id": f"{site['url']}/#organisation", "name": "2A Formation", "url": site["url"]}
+    france = {"@type": "Country", "name": "France"}
+
+    def _prix(v):  # « 2 200 € » -> « 2200 » ; « 290 € (au lieu de 390 €) » -> « 290 »
+        return re.sub(r"\D", "", re.match(r"[\d\s\u202f\u00a0]+", str(v)).group(0))
+
+    def service_vae(nom, url, diplomes, objet):
+        return {"@context": "https://schema.org", "@type": "Service", "name": nom,
+                "serviceType": "Accompagnement à la validation des acquis de l'expérience (VAE)",
+                "description": f"Accompagnement individuel à la VAE {objet}, de la faisabilité au jury : "
+                               "livret 2 et préparation de l'oral. Le jury décide seul de l'attribution du diplôme.",
+                "url": url, "provider": org_ref, "areaServed": france,
+                "availableChannel": {"@type": "ServiceChannel", "name": "Rencontres en présentiel ou à distance, selon la formule"},
+                "about": [{"@type": "EducationalOccupationalCredential", "name": f"Diplôme d'État : {d['nom'].lower()} ({d['sigle']})", "url": d["fiche"]} for d in diplomes],
+                "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Formules d'accompagnement VAE (tarifs exonérés de TVA)",
+                                    "itemListElement": [{"@type": "Offer", "name": x["titre"], "description": f"{x['sous_titre']} ({x['duree']}).",
+                                                         "price": _prix(x["prix"]), "priceCurrency": "EUR",
+                                                         "url": f"{site['url']}/nos-vae/#{x['id']}"} for x in vae["formules"]]}}
+
     # Questions fréquentes de la page VAE (contenu/vae_faq.yml), avec balisage FAQPage (22/10/2026).
     vfaq = lire_yaml("contenu/vae_faq.yml")
     _fm = sorted(vae["formules"], key=lambda x: int(str(x["prix"]).replace(" ", "").replace("\u202f", "").replace("€", "")))
     for x in vfaq["questions"]:
         x["r"] = x["r"].replace("{prix_min}", str(_fm[0]["prix"])).replace("{prix_max}", str(_fm[-1]["prix"])) \
                        .replace("{formule_min}", _fm[0]["titre"].lower()).replace("{formule_max}", _fm[-1]["titre"].lower())
-    vfaq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "fr",
+    vfaq_ld = json.dumps([service_vae("Accompagnement VAE des diplômes d'État du travail social", f"{site['url']}/nos-vae/", vae["diplomes"],
+                                      "des diplômes d'État du travail social (" + ", ".join(d["sigle"] for d in vae["diplomes"]) + ")"),
+                          {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "fr",
                           "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["r"]}}
-                                         for x in vfaq["questions"]]}, ensure_ascii=False).replace("</", "<\\/")
+                                         for x in vfaq["questions"]]}], ensure_ascii=False).replace("</", "<\\/")
     ecrire("nos-vae/index.html", "vae.html", rubrique="vae", vfaq=vfaq, vfaq_ld=vfaq_ld,
            titre_page="Accompagnement VAE travail social : DEAES, DEES, DEME, DEASS, DEEJE · 2A Formation",
            description="Accompagnement VAE pour les diplômes d'État du travail social (DEAES, DEES, DEME, DEASS, DEEJE, DECESF) : parcours complet, livret 2, oral. Premier échange gratuit.")
-    gfaq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
-                          "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["r"]}}
-                                         for x in site["gapp"]["faq"]]}, ensure_ascii=False).replace("</", "<\\/")
+    gp = site["gapp"]
+    gfaq_ld = json.dumps([{"@context": "https://schema.org", "@type": "Service", "name": gp["titre"],
+                           "serviceType": "Analyse des pratiques professionnelles",
+                           "description": "Groupes d'analyse des pratiques pour les équipes de la protection de l'enfance, des crèches et de la petite enfance, "
+                                          f"les services mandataires et les cadres : {gp['duree'].lower()}, {gp['rythme'].lower()}, {gp['effectif'].lower()}, "
+                                          f"{gp['format'].lower()}, {gp['zone'][0].lower() + gp['zone'][1:]}.",
+                           "url": f"{site['url']}/analyse-des-pratiques/", "provider": org_ref, "areaServed": france,
+                           "audience": {"@type": "Audience", "audienceType": "Équipes du social, du médico-social et du sanitaire"},
+                           "availableChannel": [{"@type": "ServiceChannel", "name": "En présentiel, dans les locaux de l'établissement"},
+                                                {"@type": "ServiceChannel", "name": "En visioconférence"}],
+                           "offers": {"@type": "Offer", "description": f"{gp['tarif']}, exonéré de TVA"}},
+                          {"@context": "https://schema.org", "@type": "FAQPage",
+                           "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["r"]}}
+                                          for x in gp["faq"]]}], ensure_ascii=False).replace("</", "<\\/")
     ecrire("analyse-des-pratiques/index.html", "gapp.html", rubrique="gapp", gfaq_ld=gfaq_ld,
            titre_page="Analyse des pratiques professionnelles (GAPP), présentiel ou visio · 2A Formation",
            description="Analyse des pratiques (GAPP) pour la protection de l'enfance, les crèches, les mandataires judiciaires et les cadres : en présentiel partout en France ou en visio, sur devis.")
@@ -245,7 +279,16 @@ def main():
     jm = site["produits"]["guide_memoire"]["jeton"]
     ecrire(f"guide-memoire/merci-{jm}/index.html", "merci_memoire.html", rubrique="etudiants", jeton=jm,
            titre_page="Merci pour votre commande · 2aFormation", description="Téléchargement du pack mémoire.")
-    ecrire("kit-premiers-pas/index.html", "kit_premiers_pas.html", rubrique="formations",
+    kp = site["produits"]["kit_premiers_pas"]
+    kit_ld = json.dumps({"@context": "https://schema.org", "@type": "Service", "name": "Kit d'accueil « Premiers pas en protection de l'enfance »",
+                         "serviceType": "Kit d'accueil des nouveaux arrivants",
+                         "description": "Kit d'accueil des nouveaux arrivants en protection de l'enfance : livret de 9 modules, 40 questions de quiz corrigées, "
+                                        "module 0 modifiable et guide du chef de service. Achat unique par établissement, 12 mois de suivi inclus.",
+                         "url": f"{site['url']}/kit-premiers-pas/", "provider": org_ref, "areaServed": france,
+                         "audience": {"@type": "BusinessAudience", "audienceType": "Établissements et services de protection de l'enfance"},
+                         "offers": {"@type": "Offer", "price": _prix(kp["prix"]), "priceCurrency": "EUR", "description": kp["mention_prix"],
+                                    "url": f"{site['url']}/kit-premiers-pas/"}}, ensure_ascii=False).replace("</", "<\\/")
+    ecrire("kit-premiers-pas/index.html", "kit_premiers_pas.html", rubrique="formations", kit_ld=kit_ld,
            titre_page="Kit d'accueil Premiers pas en protection de l'enfance · nouveaux arrivants · 2aFormation",
            description="Kit d'accueil des nouveaux arrivants en protection de l'enfance : livret de 9 modules, quiz corrigés, module 0 modifiable et guide du chef de service. Achat unique, 12 mois de suivi inclus.")
     ecrire("preparer-son-entree/index.html", "guide_entree.html", rubrique="etudiants",
@@ -306,7 +349,12 @@ def main():
            description="Contactez 2aFormation pour une formation en intra, une analyse des pratiques ou un accompagnement VAE. Réponse sous 48 h ouvrées.")
     for p in sorted(glob.glob(os.path.join(ICI, "contenu/pages/*.md"))):
         page = lire_md(p)
-        ecrire(page["chemin"], "page.html", rubrique="", corps=page["corps"],
+        page_ld = ""
+        if page.get("service_vae"):  # pages VAE par diplôme : sigle(s) du diplôme dans l'en-tête du fichier
+            sigles = page["service_vae"].split()
+            page_ld = json.dumps(service_vae(f"Accompagnement VAE du {' et du '.join(sigles)}", f"{site['url']}/{page['chemin'].replace('index.html', '')}",
+                                             [d for d in vae["diplomes"] if d["sigle"] in sigles], f"du {' et du '.join(sigles)}"), ensure_ascii=False).replace("</", "<\\/")
+        ecrire(page["chemin"], "page.html", rubrique="", corps=page["corps"], page_ld=page_ld,
                titre_page=f"{page['titre']} · 2aFormation", description=page["description"])
     # Trouver son stage : ressource gratuite pour les étudiants (données FINESS, un fichier par région dans contenu/stages/)
     import unicodedata
@@ -433,26 +481,16 @@ def main():
     # Bibliographie commentée (contenu/bibliographie.yml)
     biblio = lire_yaml("contenu/bibliographie.yml")
     nb_refs = sum(len(t["references"]) for t in biblio["themes"])
-    ecrire("bibliographie/index.html", "bibliographie.html", rubrique="etudiants", b=biblio, nb_refs=nb_refs, nb_total=nb_refs, vae_page=False,
+    ecrire("bibliographie/index.html", "bibliographie.html", rubrique="etudiants", b=biblio, nb_refs=nb_refs,
            titre_page="Bibliographie commentée du travail social · 2aFormation",
            description=f"{nb_refs} références vérifiées et commentées pour les écrits en travail social : protection de l'enfance, attachement, relation éducative, méthodologie du mémoire, textes officiels. Gratuit.")
-    # Version VAE de la bibliographie : mêmes données, uniquement les références étiquetées « Livret 2 » (08/12/2026).
-    biblio_vae = {"verification": biblio["verification"], "themes": []}
-    for t in biblio["themes"]:
-        refs = [r for r in t["references"] if "Livret 2" in r.get("ecrits", [])]
-        if refs:
-            biblio_vae["themes"].append({**t, "references": refs})
-    nb_refs_vae = sum(len(t["references"]) for t in biblio_vae["themes"])
-    ecrire("lectures-livret-2/index.html", "bibliographie.html", rubrique="vae", b=biblio_vae, nb_refs=nb_refs_vae, nb_total=nb_refs, vae_page=True,
-           titre_page="Lectures pour votre livret 2 de VAE : bibliographie commentée · 2aFormation",
-           description=f"{nb_refs_vae} références commentées pour nourrir votre livret 2 (dossier de validation) de VAE en travail social : textes officiels, protection de l'enfance, relation éducative. Gratuit.")
     # Boîte à outils des professionnels (contenu/boite_outils.yml)
     outils = lire_yaml("contenu/boite_outils.yml")
-    ecrire("boite-a-outils/index.html", "boite_outils.html", rubrique="", o=outils, nb_refs_vae=nb_refs_vae, nb_total=nb_refs,
+    ecrire("boite-a-outils/index.html", "boite_outils.html", rubrique="", o=outils,
            titre_page="Boîte à outils des professionnels du travail social · 2aFormation",
            description=f"{len(outils['outils'])} outils gratuits expliqués pour le terrain : Michetomètre, trame d'information préoccupante, consentement, besoins de l'enfant. Liens vers les sources officielles.")
     # Accueil de l'application installable « 2A Stages » (manifest.webmanifest, sw.js, assets/js/appli.js)
-    ecrire("appli/index.html", "appli.html", rubrique="etudiants", nb_refs=nb_refs, nb_refs_vae=nb_refs_vae, nb_outils=len(outils["outils"]),
+    ecrire("appli/index.html", "appli.html", rubrique="etudiants", nb_refs=nb_refs, nb_outils=len(outils["outils"]),
            total=f"{sum(d['n'] for r in regions for d in r['departements']):,}".replace(",", " "), formations_stage=fo["formations"],
            titre_page="Application gratuite 2A Stages : trouver son stage dans le social · 2aFormation",
            description="Installez gratuitement l'application 2A Stages sur votre téléphone : annuaire des structures, recherche autour de chez vous, kit candidature, bibliographie et boîte à outils, même hors connexion.")

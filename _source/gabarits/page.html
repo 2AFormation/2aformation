@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block jsonld %}{% if page_ld is defined and page_ld %}<script type="application/ld+json">{{ page_ld|safe }}</script>{% endif %}{% endblock %}
 {% block contenu %}
 <div class="wrap prose">
 {{ corps|safe }}

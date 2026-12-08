@@ -2,6 +2,7 @@
 {% set g = site.produits.kit_premiers_pas %}
 {% set devis = R ~ 'contact/index.html?profil=etablissement&sujet=' ~ ('Kit Premiers pas : demande de bon de commande'|urlencode) %}
 {% set achat = g.lien_paiement if g.lien_paiement else devis %}
+{% block jsonld %}<script type="application/ld+json">{{ kit_ld|safe }}</script>{% endblock %}
 {% block contenu %}
 <div class="wrap fiche-head">
   <div class="eyebrow">Kit d'accueil · Établissements et services de protection de l'enfance</div>
