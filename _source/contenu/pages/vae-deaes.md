@@ -57,11 +57,11 @@ Selon votre situation : CPF (Mon Compte Formation), Transitions Pro (salariés d
 
 | Formule | Durée | Tarif |
 | --- | --- | --- |
-| [Parcours complet](../nos-vae/#parcours-complet) : du livret 2 à l'entretien après le jury, avec un jury blanc | 24 h | 2 200 € |
-| [Lecture du livret 2 et préparation à l'oral](../nos-vae/#lecture-livret-oral) | 8 h 30 | 900 € |
-| [Analyse du livret 2](../nos-vae/#analyse-livret) | 4 h 30 | 500 € |
-| [Préparation à l'oral](../nos-vae/#preparation-oral) | 2 h 30 | 550 € |
-| [Analyse d'un bloc de compétences](../nos-vae/#analyse-bloc) | 2 h 30 | 250 € |
+| [Parcours complet](../nos-vae/#parcours-complet) : du livret 2 à l'entretien après le jury, avec un jury blanc | 24&nbsp;h | 2&nbsp;200&nbsp;€ |
+| [Lecture du livret 2 et préparation à l'oral](../nos-vae/#lecture-livret-oral) | 8&nbsp;h&nbsp;30 | 900&nbsp;€ |
+| [Analyse du livret 2](../nos-vae/#analyse-livret) | 4&nbsp;h&nbsp;30 | 500&nbsp;€ |
+| [Préparation à l'oral](../nos-vae/#preparation-oral) | 2&nbsp;h&nbsp;30 | 550&nbsp;€ |
+| [Analyse d'un bloc de compétences](../nos-vae/#analyse-bloc) | 2&nbsp;h&nbsp;30 | 250&nbsp;€ |
 
 Tarifs exonérés de TVA. La VAE n'est pas une transformation automatique de l'expérience en diplôme : seul le jury décide d'attribuer ou non le diplôme.
 
