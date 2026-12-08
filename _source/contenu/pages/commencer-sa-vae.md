@@ -79,6 +79,7 @@ Le **dossier de validation** (anciennement livret 2) est l'étape la plus exigea
 - [Analyse d'un bloc de compétences](../nos-vae/index.html#analyse-bloc), pour retravailler une partie précise.
 - [Analyse du dossier de validation](../nos-vae/index.html#analyse-livret), pour un regard extérieur sur l'ensemble.
 - [Lecture + préparation à l'oral](../nos-vae/index.html#lecture-livret-oral), puis [jury blanc](../nos-vae/index.html#preparation-oral).
+- Gratuit : nos [lectures commentées pour votre livret 2](../lectures-livret-2/index.html), textes officiels et ouvrages choisis par des éducateurs spécialisés.
 - Pour démarrer en autonomie : le [pack « Réussir son livret 2 de VAE »](../guide-livret-2/index.html), 49 €, déduit si vous prenez ensuite un accompagnement dans les trois mois.
 
 <p><a class="btn primary" href="../contact/index.html?profil=vae&amp;sujet=VAE%20%3A%20mon%20dossier%20est%20recevable">Mon dossier est recevable : je vous contacte</a> <a class="btn ghost" href="../contact/index.html?profil=vae&amp;sujet=VAE%20%3A%20premier%20%C3%A9change%20gratuit">Réserver un premier échange gratuit</a></p>
