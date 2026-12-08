@@ -1,5 +1,5 @@
 ---
-titre: Commencer sa VAE
+titre: "Commencer sa VAE dans le social : les 5 premières étapes"
 chemin: commencer-sa-vae/index.html
 description: "VAE du travail social (DEES, DEASS, DEME, DEEJE, DECESF, DEAES) : les premières étapes à faire vous-même, sans payer d'accompagnement, jusqu'à la recevabilité."
 ---

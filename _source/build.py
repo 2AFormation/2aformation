@@ -103,7 +103,13 @@ def main():
                     "addressCountry": "FR"},
         "areaServed": {"@type": "Country", "name": "France"},
         "founder": [{"@type": "Person", "name": "Alexandre Bigot"}, {"@type": "Person", "name": "Antoine Gadiou"}],
-        "sameAs": [coord["linkedin"]],
+        # Identifiants officiels et certification (07/12/2026) : lus dans site.yml pour rester à jour (passage en SAS).
+        "identifier": [{"@type": "PropertyValue", "propertyID": "SIRET", "value": site["legal"]["siret"].replace(" ", "")},
+                       {"@type": "PropertyValue", "propertyID": "Numéro de déclaration d'activité", "value": site["legal"]["nda"]}],
+        "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "Certification Qualiopi",
+                          "name": f"Certification Qualiopi n° {site['legal']['qualiopi']['numero']} : " + " ; ".join(site["legal"]["qualiopi"]["categories"]).lower(),
+                          "recognizedBy": {"@type": "Organization", "name": site["legal"]["qualiopi"]["certificateur"]}},
+        "sameAs": [coord["linkedin"], "https://www.instagram.com/2a.formation/"],
     }, ensure_ascii=False).replace("</", "<\\/")
     ecrire("index.html", "accueil.html", rubrique="accueil", org_ld=org_ld,
            titre_page="2A Formation · Formation protection de l'enfance en intra, Qualiopi",
@@ -158,11 +164,11 @@ def main():
                           "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["r"]}}
                                          for x in vfaq["questions"]]}, ensure_ascii=False).replace("</", "<\\/")
     ecrire("nos-vae/index.html", "vae.html", rubrique="vae", vfaq=vfaq, vfaq_ld=vfaq_ld,
-           titre_page="Accompagnement VAE · DEES, DEASS, DEME, DEEJE, DECESF, DEAES · 2aFormation",
-           description="Accompagnement VAE pour les diplômes d'État du travail social : parcours complet, relecture du livret 2, préparation à l'oral. Architectes accompagnateurs de parcours.")
+           titre_page="Accompagnement VAE travail social : DEAES, DEES, DEME, DEASS, DEEJE · 2A Formation",
+           description="Accompagnement VAE pour les diplômes d'État du travail social (DEAES, DEES, DEME, DEASS, DEEJE, DECESF) : parcours complet, livret 2, oral. Premier échange gratuit.")
     ecrire("analyse-des-pratiques/index.html", "gapp.html", rubrique="gapp",
-           titre_page="Analyse des pratiques professionnelles (GAPP) pour les équipes du social · 2aFormation",
-           description="Groupes d'analyse des pratiques professionnelles pour les équipes du social et du médico-social : une séance mensuelle pour prendre du recul et prévenir l'épuisement.")
+           titre_page="Analyse des pratiques professionnelles (GAPP) · 2A Formation",
+           description="Analyse des pratiques professionnelles (GAPP) pour les équipes du social et du médico-social : une séance par mois de 2 à 3 h, 12 participants maximum, sur devis.")
     ecrire("guide-livret-2/index.html", "guide_livret2.html", rubrique="vae",
            titre_page="Pack Réussir son livret 2 de VAE (travail social) · 2aFormation",
            description="Guide PDF, trames Word et checklist pour rédiger son livret 2 de VAE : DEES, DEME, DEASS, DEEJE, DEETS, DECESF, DEAES. Mise à jour réforme 2026.")
