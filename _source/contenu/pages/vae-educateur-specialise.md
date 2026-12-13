@@ -8,7 +8,7 @@ service_vae: DEES
 
 Vous accompagnez des enfants, des adolescents, des adultes ou des familles en difficulté, en protection de l'enfance, dans le handicap ou l'insertion ? Votre expérience peut vous permettre d'obtenir le **diplôme d'État d'éducateur spécialisé (DEES)** par la validation des acquis de l'expérience (VAE). Cette page présente le diplôme, les étapes jusqu'au jury et ce que nous proposons.
 
-<p><a class="btn primary" href="https://bookings.cloud.microsoft/bookwithme/user/4acd071540574b15b959aa11c441fa95@2AFormation.com/meetingtype/MxYwb8O5b0GDm0__2ctBOQ2?bookingcode=24166c9e-370c-4fe2-9fd6-0b557f26d7fa&amp;anonymous&amp;ismsaljsauthenabled" target="_blank" rel="noopener" data-goatcounter-click="vae-dees-reserver-echange">Réserver un premier échange gratuit (20 min)</a> <a class="btn ghost" href="../commencer-sa-vae/">Guide gratuit : commencer sa VAE</a></p>
+<p><a class="btn primary" href="https://bookings.cloud.microsoft/book/G70fd5d18b2bb47789f9ed76e9b17d53b@2AFormation.com/s/3aTorK9OsEq-SrSa1xThTA2?ismsaljsauthenabled=true" target="_blank" rel="noopener" data-goatcounter-click="vae-dees-reserver-echange">Réserver un premier échange gratuit (20 min)</a> <a class="btn ghost" href="../commencer-sa-vae/">Guide gratuit : commencer sa VAE</a></p>
 
 ## Le DEES en bref
 
@@ -69,7 +69,7 @@ Selon votre situation : CPF (Mon Compte Formation), Transitions Pro (salariés d
 
 Tarifs exonérés de TVA. La VAE n'est pas une transformation automatique de l'expérience en diplôme : seul le jury décide d'attribuer ou non le diplôme.
 
-<p><a class="btn primary" href="https://bookings.cloud.microsoft/bookwithme/user/4acd071540574b15b959aa11c441fa95@2AFormation.com/meetingtype/MxYwb8O5b0GDm0__2ctBOQ2?bookingcode=24166c9e-370c-4fe2-9fd6-0b557f26d7fa&amp;anonymous&amp;ismsaljsauthenabled" target="_blank" rel="noopener" data-goatcounter-click="vae-dees-reserver-echange">Réserver un premier échange gratuit (20 min)</a> <a class="btn ghost" href="../nos-vae/">Toutes nos formules VAE</a></p>
+<p><a class="btn primary" href="https://bookings.cloud.microsoft/book/G70fd5d18b2bb47789f9ed76e9b17d53b@2AFormation.com/s/3aTorK9OsEq-SrSa1xThTA2?ismsaljsauthenabled=true" target="_blank" rel="noopener" data-goatcounter-click="vae-dees-reserver-echange">Réserver un premier échange gratuit (20 min)</a> <a class="btn ghost" href="../nos-vae/">Toutes nos formules VAE</a></p>
 
 ## Questions fréquentes sur la VAE DEES
 
